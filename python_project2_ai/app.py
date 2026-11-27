@@ -102,7 +102,6 @@ if len(results) > 0:
                 try:
                     chosen = city_ai.recommend_place(request, results)
                     st.success(f"AI 추천 장소: {chosen['area_name']} (혼잡도: {chosen['congestion_level']})")
-                    st.caption("선택해 조회한 장소만 비교하는 문장 유사도 추천입니다. 혼잡도 예측 기능은 아닙니다.")
                 except Exception:
                     st.error("AI 모델을 불러오지 못했습니다. 인터넷 연결과 패키지 설치를 확인해 주세요.")
 
