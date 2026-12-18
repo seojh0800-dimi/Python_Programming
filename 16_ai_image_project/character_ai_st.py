@@ -10,22 +10,8 @@ MODEL_DIR = os.path.abspath(
     os.path.join(BASE_DIR, "..", "14_ai", "model", "my_image_model")
 )
 
-# ===========================================================
-#  1. 준비하기
-#  - @st.cache_resource : 모델을 처음 사용할 때 한 번만 불러오고,
-#    이후에는 (재실행, 다른 세션에서도) 같은 객체를 재사용
-# ===========================================================
-
-@st.cache_resource(show_spinner="모델 불러오는 중...")
-def get_classifier():
-    return pipeline("image-classification", model=MODEL_DIR)
-
-
-# ===========================================================
-#  2. 이미지 분류
-#  - classify() : 하나의 이미지를 분류해서 (분류, 확률) 로 돌려줌
-# ===========================================================
+classifier = pipeline("image-classification", model=MODEL_DIR, device = "cuda")
 
 def classify(image):
-    result = get_classifier()(image, top_k=1)[0]
+    result = classifier()(image, top_k=1)[0]
     return result["label"], result["score"]

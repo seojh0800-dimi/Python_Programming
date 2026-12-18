@@ -9,7 +9,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_DIR, "model")
 
 
-classifier = pipeline("text-classification", model=MODEL_DIR)
+classifier = pipeline("text-classification", model=MODEL_DIR, device = "cuda")
 
 def classify(text):
     result = classifier()(text)[0]
