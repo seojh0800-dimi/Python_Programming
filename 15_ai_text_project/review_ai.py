@@ -11,6 +11,7 @@ MODEL_DIR = os.path.join(BASE_DIR, "model")
 
 classifier = pipeline("text-classification", model=MODEL_DIR, device = "cuda")
 
+@spaces.GPU
 def classify(text):
     result = classifier()(text)[0]
     return result["label"], result["score"]      # 예) ("긍정", 0.81)
