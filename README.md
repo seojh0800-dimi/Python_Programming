@@ -1,6 +1,8 @@
 <div align="center">
 
-<h1 align="center"><img src="https://cdn.simpleicons.org/python/FFFFFF" alt="Python 로고" width="40" height="40" style="vertical-align: middle;"> Python Programming</h1>
+<p align="center"><img src="https://cdn.simpleicons.org/python/FFFFFF" alt="Python 로고" width="48" height="48"></p>
+
+<h1 align="center">Python Programming</h1>
 
 ### 문법부터 데이터베이스 · 웹 앱 · AI까지, 직접 만들며 배우는 파이썬
 
